@@ -1,0 +1,24 @@
+id = "node-01"
+
+[network]
+ping_interval_secs = 10
+ping_timeout_secs = 30
+
+[database]
+url = "postgres://user:pass@localhost/lighting"
+
+[[listeners]]
+ip = "0.0.0.0"
+port = 10100
+protocols = ["wss"]
+
+[[listeners]]
+ip = "127.0.0.1"
+port = 10101
+protocols = ["ws", "http"]
+
+[[peers]]
+id = "router-01"
+ip = "10.0.0.1"
+port = 443
+protocol = "wss"
